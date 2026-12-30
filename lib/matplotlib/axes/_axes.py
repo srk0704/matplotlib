@@ -8138,7 +8138,9 @@ such objects
             cum_weights = (1 + np.arange(len(x))) / len(x)
         else:
             # Reorder weights like we reordered x.
-            weights = np.asanyarray(weights)[argsort]
+            weights = np.asanyarray(weights)
+            _api.check_shape((len(x),), weights=weights)
+            weights = weights[argsort]
             cum_weights = np.cumsum(weights / np.sum(weights))
         if compress:
             # Keep the last occurrence of each unique x value, as its entry in

@@ -10180,6 +10180,12 @@ def test_ecdf_pandas_weights(pd):
     np.testing.assert_allclose(line.get_ydata(), [0, 2/8, 7/8, 1])
 
 
+@pytest.mark.parametrize("weights", [[1], [1, 2, 3], [[1], [2]]])
+def test_ecdf_weights_shape(weights):
+    with pytest.raises(ValueError, match="'weights' must be 1D with shape"):
+        plt.ecdf([2, 1], weights=weights)
+
+
 def test_ecdf_invalid():
     with pytest.raises(ValueError):
         plt.ecdf([1, np.nan])
